@@ -1,0 +1,15 @@
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 200519 um.
+Total wire length on LAYER met2 = 236081 um.
+Total wire length on LAYER met3 = 133462 um.
+Total wire length on LAYER met4 = 71936 um.
+Total wire length on LAYER met5 = 11243 um.
+Total number of vias = 93920.
+Total wire length = 653245 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 200519 um.
+Total wire length on LAYER met2 = 236081 um.
+Total wire length on LAYER met3 = 133462 um.
+Total wire length on LAYER met4 = 71936 um.
+Total wire length on LAYER met5 = 11243 um.
+Total number of vias = 93920.
