@@ -1,13 +1,28 @@
-# Digital VLSI SoC Design and Planning — picorv32a RTL → GDSII with OpenLANE & Sky130
+# RISC-V Based System Design — from C firmware to a SKY130 GDSII
 
-Lab work and notes for the **NASSCOM–VSD "Digital VLSI SoC Design and Planning"** workshop.
-The RISC-V core **picorv32a** is taken from RTL to a routed GDSII layout using the open-source
-**OpenLANE** flow on the **SkyWater 130 nm (Sky130)** PDK. A custom inverter standard cell
-(`sky130_vsdinv`) is characterised, turned into a LEF and plugged into the design.
+**Project report: [PROJECT_REPORT.md](PROJECT_REPORT.md)**
 
-All labs were run locally on **WSL2 Ubuntu 24.04** (not the VSD-IAT cloud VM). Every
-number in this README comes from the logs and reports in this repository, and every command can be
-re-run with the scripts in [`scripts/`](scripts).
+This repository is a complete **RISC-V based system design** built in the **NASSCOM–VSD "Digital VLSI
+SoC Design and Planning"** programme:
+
+- **System:** *rvsoc*, an RV32I **picorv32** CPU with 16 KB RAM, UART, GPIO and a timer
+  ([`riscv_soc/`](riscv_soc)), running **bare-metal C firmware** built with the RISC-V GNU toolchain.
+- **Silicon:** the RISC-V CPU is taken from RTL to a **DRC-clean, LVS-clean GDSII** with
+  **OpenLANE** on the **SkyWater 130 nm (Sky130)** PDK (0.314 mm², 100 MHz at the typical corner).
+  It includes a **custom inverter standard cell** (`sky130_vsdinv`) that was designed, characterised and
+  used 97 times in the core.
+- **Proof:** the firmware runs on the **post-route gate-level netlist of the chip** with UART output,
+  GPIO trace and cycle count (73,436) **identical** to the RTL.
+
+| rvsoc architecture | Final RISC-V CPU layout |
+|---|---|
+| ![rvsoc](images/riscv_soc/rvsoc_block_diagram.svg) | ![layout](images/day5/routed.png) |
+
+All work was run locally on **WSL2 Ubuntu 24.04** with open-source tools. Every number here comes
+from the logs and reports in this repository, and every step can be re-run with the scripts in
+[`scripts/`](scripts) and [`riscv_soc/`](riscv_soc). The sections below document the physical-design
+labs day by day. The [RISC-V system](#risc-v-system-rvsoc--firmware-and-gate-level-verification)
+section covers the SoC and firmware.
 
 ## Results at a glance
 
@@ -24,6 +39,8 @@ re-run with the scripts in [`scripts/`](scripts).
 | 5 | Routing (TritonRoute) | **0 DRC violations**, 653,245 µm of wire, 93,920 vias |
 | 5 | SPEF + post-route STA (typical) | Setup **+3.64 ns**, hold **+0.29 ns**, critical path **4.11 ns** |
 | 5 | Signoff | Magic DRC **0**, LVS **clean** (10,968 nets), GDSII ✅, antenna: 36 nets flagged |
+| SoC | C firmware on rvsoc, RTL simulation | All self-checks **PASS** (73,436 cycles) |
+| SoC | Same firmware on the **routed gate-level netlist** | **Identical** to RTL: UART, GPIO, cycle count |
 
 ## Contents
 
@@ -35,6 +52,7 @@ re-run with the scripts in [`scripts/`](scripts).
 - [Day 3 — Design library cell using Magic layout and ngspice characterisation](#day-3--design-library-cell-using-magic-layout-and-ngspice-characterisation)
 - [Day 4 — Pre-layout timing analysis and clock tree synthesis](#day-4--pre-layout-timing-analysis-and-clock-tree-synthesis)
 - [Day 5 — RTL to GDSII: power distribution network and routing](#day-5--rtl-to-gdsii-power-distribution-network-and-routing)
+- [RISC-V system (rvsoc) — firmware and gate-level verification](#risc-v-system-rvsoc--firmware-and-gate-level-verification)
 - [Differences from the course VM](#differences-from-the-course-vm)
 - [Acknowledgements](#acknowledgements)
 
@@ -55,6 +73,8 @@ re-run with the scripts in [`scripts/`](scripts).
 ```
 .
 ├── README.md
+├── PROJECT_REPORT.md         # "RISC-V Based System Design" project report
+├── riscv_soc/                # rvsoc: RTL, firmware, testbench, RTL + gate-level simulation results
 ├── designs/picorv32a/        # OpenLANE design: config.tcl, config_day4_5.tcl, run scripts, SDC, custom cell LEF/lib
 ├── Day1/                     # synthesis statistics, flop ratio
 ├── Day2/                     # floorplan reports, die/core area
@@ -485,6 +505,53 @@ The antenna report ([`Day5/signoff/43-antenna_violators.rpt`](Day5/signoff/43-an
 lists long met1/met3 nets whose partial-to-required ratio is above 1 (worst 3.31×). OpenLANE's default
 diode-insertion strategy did not remove all of them. They could be fixed with
 `DIODE_ON_PORTS`/`GRT_REPAIR_ANTENNAS` iterations or by forcing a layer hop on the long nets.
+
+---
+
+## RISC-V system (rvsoc) — firmware and gate-level verification
+
+The hardened picorv32 is the CPU of a small SoC ([`riscv_soc/rtl/rvsoc.v`](riscv_soc/rtl/rvsoc.v)):
+
+| Address | Block |
+|---|---|
+| `0x0000_0000` | 16 KB RAM (code, data, stack) |
+| `0x1000_0000` | UART TX, 8N1, programmable divider |
+| `0x2000_0000` | GPIO: 8 outputs, 8 inputs |
+| `0x3000_0000` | 32-bit timer |
+| `0x4000_0000` | SIM_CTRL (test status) |
+
+Firmware ([`riscv_soc/fw/main.c`](riscv_soc/fw/main.c)) is compiled with
+`riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -O2 -nostdlib` (1,676 bytes). It runs self-checking
+tests: GPIO, Fibonacci, a software-multiply factorial, CRC-32, and a sort timed with the hardware timer.
+The testbench decodes the real serial `uart_tx` line:
+
+```
+=== rvsoc: picorv32 RISC-V SoC (Sky130 hardened core) ===
+gpio_in = 165 (0x000000a5)  [OK]
+fib(24) = 46368 (0x0000b520)  [OK]
+10! = 3628800 (0x00375f00)  [OK]
+crc32("RISC-V on Sky130") = 301783946 (0x11fcdb8a)  [OK]
+sorted: -21 -7 -2 0 3 5 11 19 27 42 64 88
+sort ok = 1 (0x00000001)  [OK]
+sort cycles = 2705
+RESULT: PASS
+[TB] SIM_CTRL = 0x00000001 -> PASS  (73436 cycles)
+```
+
+![rvsoc waveforms](images/riscv_soc/rvsoc_waveform.png)
+
+The same SoC was then simulated with the CPU replaced by the **post-route gate-level netlist from
+the `final` OpenLANE run** (35,686 SKY130 cell instances, including the 97 `sky130_vsdinv`). Result
+([`riscv_soc/results/compare.txt`](riscv_soc/results/compare.txt)):
+
+```
+RTL and gate-level outputs are IDENTICAL (UART text, GPIO trace and cycle count)
+```
+
+```bash
+bash scripts/wsl_setup_riscv.sh   # RISC-V GCC + Icarus Verilog (root)
+bash riscv_soc/run.sh all         # firmware -> RTL sim -> gate-level sim -> compare
+```
 
 ---
 
