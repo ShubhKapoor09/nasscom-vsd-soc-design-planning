@@ -1,0 +1,10 @@
+# Generated merged liberty (PDK lib + custom cell, ~10 MB) — rebuilt by scripts/setup_design.sh
+designs/picorv32a/src/*_vsdinv.lib
+!designs/picorv32a/src/sky130_vsdinv.lib
+# Netlists from the course RTL are pulled from OpenLane CI designs at setup time
+designs/picorv32a/src/picorv32a.v
+designs/picorv32a/runs/
+# local scratch
+*.pnm
+*.ext
+__pycache__/
