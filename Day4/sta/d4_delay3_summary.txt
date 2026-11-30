@@ -1,0 +1,30 @@
+RESULT before_eco   WNS=-0.3780 ns  TNS=-1.9491 ns
+ECO   _13063_    sky130_fd_sc_hd__buf_2 -> sky130_fd_sc_hd__buf_4   WNS -0.3780 -> -0.3285
+ECO   _13063_    sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_8   WNS -0.3285 -> -0.3174
+ECO   _13062_    sky130_fd_sc_hd__and4_2 -> sky130_fd_sc_hd__and4_4   WNS -0.3174 -> -0.3112
+ECO   _13031_    sky130_fd_sc_hd__nor4_2 -> sky130_fd_sc_hd__nor4_4   WNS -0.3112 -> -0.1289
+ECO   _13017_    sky130_fd_sc_hd__nand4_2 -> sky130_fd_sc_hd__nand4_4   WNS -0.1289 -> -0.1054
+ECO   _13002_    sky130_fd_sc_hd__and4_2 -> sky130_fd_sc_hd__and4_4   WNS -0.1054 -> -0.0698
+ECO   _12981_    sky130_fd_sc_hd__and4_2 -> sky130_fd_sc_hd__and4_4   WNS -0.0698 -> -0.0657
+ECO   _12957_    sky130_fd_sc_hd__nor4_2 -> sky130_fd_sc_hd__nor4_4   WNS -0.0657 -> 0.0657
+ECO   _12923_    sky130_fd_sc_hd__nor4_2 -> sky130_fd_sc_hd__nor4_4   WNS 0.0657 -> 0.1054
+ECO   _12893_    sky130_fd_sc_hd__nor4_2 -> sky130_fd_sc_hd__nor4_4   WNS 0.1054 -> 0.1840
+ECO   _16216_    sky130_fd_sc_hd__dfxtp_2 -> sky130_fd_sc_hd__dfxtp_4   WNS 0.1840 -> 0.1855
+ECO   _12355_    sky130_fd_sc_hd__and3_2 -> sky130_fd_sc_hd__and3_4   WNS 0.1855 -> 0.1914
+ECO   _12346_    sky130_fd_sc_hd__nor3_2 -> sky130_fd_sc_hd__nor3_4   WNS 0.1914 -> 0.2124
+ECO   _09651_    sky130_fd_sc_hd__or4bb_2 -> sky130_fd_sc_hd__or4bb_4   WNS 0.2124 -> 0.2344
+ECO   _12909_    sky130_fd_sc_hd__nand4_2 -> sky130_fd_sc_hd__nand4_4   WNS 0.2344 -> 0.2544
+ECO   _12860_    sky130_fd_sc_hd__nor2_2 -> sky130_fd_sc_hd__nor2_4   WNS 0.2544 -> 0.2642
+ECO   _09656_    sky130_fd_sc_hd__o22a_2 -> sky130_fd_sc_hd__o22a_4   WNS 0.2642 -> 0.2656
+ECO   _09647_    sky130_fd_sc_hd__and3_2 -> sky130_fd_sc_hd__and3_4   WNS 0.2656 -> 0.2705
+ECO   _09625_    sky130_fd_sc_hd__and3_2 -> sky130_fd_sc_hd__and3_4   WNS 0.2705 -> 0.2723
+ECO   _12336_    sky130_fd_sc_hd__nand4_2 -> sky130_fd_sc_hd__nand4_4   WNS 0.2723 -> 0.2840
+ECO   _09611_    sky130_fd_sc_hd__and3_2 -> sky130_fd_sc_hd__and3_4   WNS 0.2840 -> 0.2916
+ECO   _09596_    sky130_fd_sc_hd__and4_2 -> sky130_fd_sc_hd__and4_4   WNS 0.2916 -> 0.2931
+ECO   _12325_    sky130_fd_sc_hd__and4_2 -> sky130_fd_sc_hd__and4_4   WNS 0.2931 -> 0.2974
+ECO   _09582_    sky130_fd_sc_hd__nor4b_2 -> sky130_fd_sc_hd__nor4b_4   WNS 0.2974 -> 0.3045
+ECO   _12880_    sky130_fd_sc_hd__nand4_2 -> sky130_fd_sc_hd__nand4_4   WNS 0.3045 -> 0.3091
+ECO   _08997_    sky130_fd_sc_hd__or2b_2 -> sky130_fd_sc_hd__or2b_4   WNS 0.3091 -> 0.3111
+ECO   _12856_    sky130_fd_sc_hd__nand4_2 -> sky130_fd_sc_hd__nand4_4   WNS 0.3111 -> 0.3156
+ECO swaps: 27
+RESULT after_eco    WNS=0.3156 ns  TNS=0.0000 ns
