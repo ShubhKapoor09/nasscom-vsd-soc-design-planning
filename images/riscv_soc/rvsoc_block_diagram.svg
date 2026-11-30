@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="900" height="470" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <!-- SoC boundary -->
+  <rect x="20" y="20" width="860" height="430" rx="14" fill="#f6f8fa" stroke="#888" stroke-dasharray="6 4"/>
+  <text x="40" y="48" font-size="18" font-weight="700" fill="#222">rvsoc — RISC-V system-on-chip</text>
+
+  <!-- CPU -->
+  <rect x="50" y="90" width="250" height="180" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="175" y="125" font-size="17" font-weight="700" text-anchor="middle" fill="#1e3a8a">picorv32 CPU</text>
+  <text x="175" y="150" font-size="13" text-anchor="middle" fill="#1e3a8a">RV32I · 32 × 32-bit registers</text>
+  <text x="175" y="170" font-size="13" text-anchor="middle" fill="#1e3a8a">cycle/instret counters</text>
+  <text x="175" y="200" font-size="12.5" text-anchor="middle" fill="#1e3a8a">hardened on SkyWater 130 nm:</text>
+  <text x="175" y="218" font-size="12.5" text-anchor="middle" fill="#1e3a8a">0.314 mm², 97 × custom sky130_vsdinv</text>
+  <text x="175" y="236" font-size="12.5" text-anchor="middle" fill="#1e3a8a">DRC 0 · LVS clean · 10 ns clock</text>
+
+  <!-- bus -->
+  <rect x="360" y="70" width="40" height="350" rx="6" fill="#e5e7eb" stroke="#6b7280"/>
+  <text x="380" y="245" font-size="13" text-anchor="middle" fill="#374151" transform="rotate(-90 380 245)">native memory bus + address decoder</text>
+  <line x1="300" y1="180" x2="358" y2="180" stroke="#444" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="329" y="170" font-size="11" text-anchor="middle" fill="#444">valid/ready</text>
+  <text x="329" y="198" font-size="11" text-anchor="middle" fill="#444">addr/data</text>
+
+  <!-- peripherals -->
+  <g font-size="13">
+    <rect x="460" y="70" width="230" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+    <text x="475" y="95" font-weight="700" fill="#14532d">RAM 16 KB</text>
+    <text x="475" y="115" fill="#14532d">0x0000_0000 · code/data/stack</text>
+
+    <rect x="460" y="142" width="230" height="58" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="475" y="167" font-weight="700" fill="#78350f">UART TX (8N1)</text>
+    <text x="475" y="187" fill="#78350f">0x1000_0000 · data / divider</text>
+
+    <rect x="460" y="214" width="230" height="58" rx="8" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>
+    <text x="475" y="239" font-weight="700" fill="#831843">GPIO 8 out / 8 in</text>
+    <text x="475" y="259" fill="#831843">0x2000_0000 · LEDs / switches</text>
+
+    <rect x="460" y="286" width="230" height="58" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+    <text x="475" y="311" font-weight="700" fill="#4c1d95">TIMER 32-bit</text>
+    <text x="475" y="331" fill="#4c1d95">0x3000_0000 · free-running</text>
+
+    <rect x="460" y="358" width="230" height="58" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.5"/>
+    <text x="475" y="383" font-weight="700" fill="#374151">SIM_CTRL</text>
+    <text x="475" y="403" fill="#374151">0x4000_0000 · test status</text>
+  </g>
+  <g stroke="#444" stroke-width="1.6" marker-end="url(#a)">
+    <line x1="400" y1="99"  x2="458" y2="99"/>
+    <line x1="400" y1="171" x2="458" y2="171"/>
+    <line x1="400" y1="243" x2="458" y2="243"/>
+    <line x1="400" y1="315" x2="458" y2="315"/>
+    <line x1="400" y1="387" x2="458" y2="387"/>
+  </g>
+
+  <!-- pins -->
+  <g stroke="#444" stroke-width="1.6" marker-end="url(#a)">
+    <line x1="690" y1="171" x2="790" y2="171"/>
+    <line x1="690" y1="236" x2="790" y2="236"/>
+    <line x1="790" y1="252" x2="692" y2="252"/>
+  </g>
+  <g font-size="12.5" fill="#222">
+    <text x="798" y="175">uart_tx</text>
+    <text x="798" y="240">gpio_out[7:0]</text>
+    <text x="798" y="256">gpio_in[7:0]</text>
+  </g>
+
+  <!-- software -->
+  <rect x="50" y="300" width="250" height="120" rx="10" fill="#fff" stroke="#9ca3af"/>
+  <text x="175" y="327" font-size="14" font-weight="700" text-anchor="middle" fill="#111">Firmware (C, bare metal)</text>
+  <text x="175" y="350" font-size="12.5" text-anchor="middle" fill="#333">riscv64-unknown-elf-gcc -march=rv32i</text>
+  <text x="175" y="370" font-size="12.5" text-anchor="middle" fill="#333">start.S · link.ld · main.c → firmware.hex</text>
+  <text x="175" y="390" font-size="12.5" text-anchor="middle" fill="#333">1,676 bytes · self-checking tests</text>
+  <text x="175" y="410" font-size="12.5" text-anchor="middle" fill="#15803d">preloaded into RAM ($readmemh)</text>
+</svg>

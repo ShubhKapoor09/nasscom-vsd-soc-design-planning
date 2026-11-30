@@ -1,0 +1,10 @@
+cycle 11269  gpio_out = 00000001
+cycle 11280  gpio_out = 00000010
+cycle 11291  gpio_out = 00000100
+cycle 11302  gpio_out = 00001000
+cycle 11309  gpio_out = 00010000
+cycle 11320  gpio_out = 00100000
+cycle 11331  gpio_out = 01000000
+cycle 11342  gpio_out = 10000000
+cycle 11368  gpio_out = 10100101
+cycle 72703  gpio_out = 11111111

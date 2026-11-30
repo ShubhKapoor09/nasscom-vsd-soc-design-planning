@@ -1,0 +1,1 @@
+RTL and gate-level outputs are IDENTICAL (UART text, GPIO trace and cycle count)

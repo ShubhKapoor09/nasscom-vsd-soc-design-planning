@@ -1,0 +1,15 @@
+WARNING: /home/shubh/vsd/rvsoc_build/rvsoc.v:62: $readmemh(/home/shubh/vsd/rvsoc_build/firmware.hex): Not enough words in the file for the requested range [0:4095].
+
+=== rvsoc: picorv32 RISC-V SoC (Sky130 hardened core) ===
+gpio_in = 165 (0x000000a5)  [OK]
+fib(24) = 46368 (0x0000b520)  [OK]
+10! = 3628800 (0x00375f00)  [OK]
+crc32("RISC-V on Sky130") = 301783946 (0x11fcdb8a)  [OK]
+sorted: -21 -7 -2 0 3 5 11 19 27 42 64 88
+sort ok = 1 (0x00000001)  [OK]
+sort cycles = 2705
+RESULT: PASS
+
+[TB] SIM_CTRL = 0x00000001 -> PASS  (73436 cycles)
+/home/shubh/vsd/rvsoc_build/tb_rvsoc.v:74: $finish called at 1468730000 (1ps)
+GL sim wall time: 33.13 s
