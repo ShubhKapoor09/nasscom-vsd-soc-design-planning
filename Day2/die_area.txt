@@ -1,0 +1,5 @@
+DEF units           : 1000 per micron
+DIEAREA             : (0 0) (546795 557515)
+Die width x height  : 546.795 um x 557.515 um
+Die area            : 304846.41 um^2 = 0.3048 mm^2
+Core area           : 535.44 um x 533.12 um = 285453.77 um^2
