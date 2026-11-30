@@ -6,6 +6,7 @@
 **Author:** [@ShubhKapoor09](https://github.com/ShubhKapoor09)
 **Repository:** https://github.com/ShubhKapoor09/nasscom-vsd-soc-design-planning
 **Toolchain:** RISC-V GCC 13.2 · Icarus Verilog 12 · Yosys/ABC · OpenROAD · OpenSTA · Magic · KLayout · Netgen · ngspice — all open source
+**PDF version:** [PROJECT_REPORT.pdf](PROJECT_REPORT.pdf)
 
 ---
 
@@ -249,6 +250,7 @@ preserved the RISC-V behaviour of the design. This is the same kind of check tha
 | Proof | RTL vs gate-level firmware run | identical, 73,436 cycles |
 
 **Known limitations, stated openly:**
+
 - At the slow-slow corner (ss, 100 °C, 1.60 V) setup slack is −0.66 to −1.29 ns, so 100 MHz is a
   typical-corner result. A first estimate for all-corner closure is an ≈ 11.3 ns clock (~88 MHz),
   or corner-aware optimisation (§12).

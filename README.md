@@ -1,6 +1,6 @@
 # RISC-V Based System Design — from C firmware to a SKY130 GDSII
 
-**Project report: [PROJECT_REPORT.md](PROJECT_REPORT.md)**
+**Project report: [PROJECT_REPORT.md](PROJECT_REPORT.md) · [PDF](PROJECT_REPORT.pdf)**
 
 This repository is a complete **RISC-V based system design** built in the **NASSCOM–VSD "Digital VLSI
 SoC Design and Planning"** programme:
