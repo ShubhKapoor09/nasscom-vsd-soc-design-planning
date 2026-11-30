@@ -1,0 +1,39 @@
+* sky130_inv transient characterisation deck
+* Netlist extracted from sky130_inv.mag with Magic (extract all; ext2spice cthresh 0 rthresh 0)
+* Magic grid is 0.01 um, so all W/L values below are in units of 0.01 um.
+
+.option scale=0.01u
+.include ./pshort.lib
+.include ./nshort.lib
+
+* .subckt sky130_inv A Y VPWR VGND
+M1000 Y A VPWR VPWR pshort_model.0 w=37 l=23
++  ad=1443 pd=152 as=1517 ps=156
+M1001 Y A VGND VGND nshort_model.0 w=35 l=23
++  ad=1435 pd=152 as=1365 ps=148
+
+* Extracted parasitics
+C0 VPWR Y 0.11fF
+C1 A VPWR 0.07fF
+C2 A Y 0.05fF
+C4 VPWR VGND 0.59fF
+* Output load (course uses 2 fF instead of the extracted 0.24 fF)
+C3 Y VGND 2fF
+
+VDD VPWR 0 3.3V
+VSS VGND 0 0V
+Va A VGND PULSE(0V 3.3V 0 0.1ns 0.1ns 2ns 4ns)
+
+.tran 1p 8n
+
+* 20%-80% transition times and 50%-50% propagation delays (2nd period, settled)
+.measure tran rise_transition TRIG v(Y) VAL=0.66 RISE=2 TARG v(Y) VAL=2.64 RISE=2
+.measure tran fall_transition TRIG v(Y) VAL=2.64 FALL=2 TARG v(Y) VAL=0.66 FALL=2
+.measure tran cell_rise_delay TRIG v(A) VAL=1.65 FALL=2 TARG v(Y) VAL=1.65 RISE=2
+.measure tran cell_fall_delay TRIG v(A) VAL=1.65 RISE=2 TARG v(Y) VAL=1.65 FALL=2
+
+.control
+run
+wrdata sky130_inv_tran.dat v(A) v(Y)
+.endc
+.end

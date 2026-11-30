@@ -1,0 +1,5 @@
+DRC_RULE_TYPES 4
+DRC_RULE N-well spacing < 1.27um (nwell.2a)  (count 1)
+DRC_RULE N-well width < 0.84um (nwell.1)  (count 8)
+DRC_RULE Deep N-well spacing to N-well < 4.5um (nwell.7)  (count 3)
+DRC_RULE N-well overlap of Deep N-well < 0.4um outside, 1.03um inside (nwell.5a, 7)  (count 1)

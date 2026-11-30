@@ -1,0 +1,46 @@
+--- sky130A.tech.orig	2026-11-30 05:56:22.160780501 +0000
++++ sky130A_fixed.tech	2026-11-30 05:56:22.203484642 +0000
+@@ -1242,6 +1242,12 @@
+  templayer dnwell_missing nsonos
+  and-not dnwell
+ 
++ # N-well must contain a tap (nwell.4)
++ templayer nwell_tapped
++ bloat-all nsc nwell
++ templayer nwell_untapped nwell
++ and-not nwell_tapped
++
+  # Define MiM cap bottom plate for spacing rule
+  templayer mim_bottom
+  bloat-all *mimcap *metal3
+@@ -4719,6 +4725,10 @@
+ 	"N-well overlap of Deep N-well < 0.4um outside, 1.03um inside (nwell.5a, 7)"
+  cifmaxwidth dnwell_missing 0 bend_illegal \
+ 	"SONOS nFET must be in Deep N-well (tunm.6a)"
++variants (full)
++ cifmaxwidth nwell_untapped 0 bend_illegal \
++	"Nwell missing tap (nwell.4)"
++variants (fast),(full)
+ 
+ #-----------------------------
+ # NWELL
+@@ -4813,6 +4823,10 @@
+ 	"poly.spacing to Diffusion < %d (poly.4a)"
+  spacing npres *nsd 480 touching_illegal \
+ 	"poly.resistor spacing to N-tap < %d (poly.9)"
++ spacing npres allpolynonres 480 touching_illegal \
++	"poly.resistor spacing to poly < %d (poly.9)"
++ spacing npres alldiff 480 touching_illegal \
++	"poly.resistor spacing to diffusion < %d (poly.9)"
+  overhang *ndiff,rndiff nfet,scnfet,npd,npass 250 "N-Diffusion overhang of nmos < %d (poly.7)"
+  overhang *mvndiff,mvrndiff mvnfet,mvnnfet 250 \
+ 	"N-Diffusion overhang of nmos < %d (poly.7)"
+@@ -5176,6 +5190,8 @@
+   width uhrpoly 350 "uhrpoly resistor width < %d"
+   spacing xhrpoly,uhrpoly,xpc alldiff 480 touching_illegal \
+ 	"xhrpoly/uhrpoly resistor spacing to diffusion < %d (poly.9)"
++  spacing xhrpoly,uhrpoly,xpc allpolynonres 480 touching_illegal \
++	"xhrpoly/uhrpoly resistor spacing to poly < %d (poly.9)"
+ 
+ #------------------------------------
+ # MOS Varactor device rules

@@ -1,0 +1,8 @@
+rise_transition     =  5.730686e-11 targ=  6.242983e-09 trig=  6.185676e-09
+fall_transition     =  2.704760e-11 targ=  4.089941e-09 trig=  4.062893e-09
+cell_rise_delay     =  6.008904e-11 targ=  6.210089e-09 trig=  6.150000e-09
+cell_fall_delay     =  2.776543e-11 targ=  4.077765e-09 trig=  4.050000e-09
+rise_transition     =  5.730686e-11 targ=  6.242983e-09 trig=  6.185676e-09
+fall_transition     =  2.704760e-11 targ=  4.089941e-09 trig=  4.062893e-09
+cell_rise_delay     =  6.008904e-11 targ=  6.210089e-09 trig=  6.150000e-09
+cell_fall_delay     =  2.776543e-11 targ=  4.077765e-09 trig=  4.050000e-09
